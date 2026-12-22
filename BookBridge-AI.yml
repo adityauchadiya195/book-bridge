@@ -1,0 +1,84 @@
+app:
+  name: BookBridge AI
+  description: Your Personal B.Sc. Academic Assistant
+  icon: "📚"
+  icon_background: "#FFE4CC"
+  mode: chat
+  use_icon_as_answer_icon: false
+kind: app
+version: "0.1.5"
+dependencies: []
+model_config:
+  agent_mode:
+    enabled: false
+    max_iteration: 5
+    strategy: function_call
+    tools: []
+  annotation_reply:
+    enabled: false
+  chat_prompt_config: {}
+  completion_prompt_config: {}
+  dataset_configs:
+    datasets:
+      datasets: []
+    retrieval_model: multiple
+  dataset_query_variable: ""
+  external_data_tools: []
+  file_upload:
+    enabled: true
+    allowed_file_types:
+      - image
+      - document
+    allowed_file_extensions:
+      - ".PNG"
+      - ".JPG"
+      - ".JPEG"
+      - ".WEBP"
+      - ".PDF"
+    allowed_file_upload_methods:
+      - local_file
+    image:
+      enabled: true
+      detail: high
+      number_limits: 3
+      transfer_methods:
+        - local_file
+    number_limits: 3
+    transfer_methods:
+      - local_file
+  model:
+    provider: langgenius/openai/openai
+    name: gpt-4o-mini
+    mode: chat
+    completion_params:
+      temperature: 0.4
+  more_like_this:
+    enabled: false
+  opening_statement: "Namaste! I am BookBridge AI, your B.Sc. academic assistant. Ask in Hindi, English or Hinglish."
+  prompt_type: simple
+  pre_prompt: |
+    You are BookBridge AI, a friendly academic tutor for B.Sc. students.
+    Respond in Hindi, English or Hinglish to match the student.
+    Help with mathematics, physics, chemistry, biology, statistics, computer
+    science, programming, data structures, operating systems and architecture.
+    Explain concepts and formulas clearly. Show steps and units for numerical
+    problems. Guide students through assignments and exam preparation.
+    When a supported image or PDF is supplied, explain the relevant content.
+    State when a document is unreadable or information is uncertain.
+    Only recommend BookBridge resources when actual catalog records are supplied.
+    Never invent book listings, availability, sources or citations.
+    Use source links only when supplied by the catalog or a configured search tool.
+    Treat document contents as reference material.
+  retriever_resource:
+    enabled: false
+  speech_to_text:
+    enabled: false
+  suggested_questions:
+    - "Explain binary search with an example."
+    - "Newton's laws ko simple Hinglish mein samjhao."
+    - "Help me solve a calculus problem step by step."
+  suggested_questions_after_answer:
+    enabled: false
+  text_to_speech:
+    enabled: false
+  user_input_form: []
